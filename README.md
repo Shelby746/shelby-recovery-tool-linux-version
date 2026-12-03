@@ -45,6 +45,13 @@ firmware, Download Agent selection, preloader handling and partition operations
 - Backend modes: Flashtool, ADB, Fastboot, GSI Flash and Meta.
 - Built-in driver manager, theme selection and a live log console.
 
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `Shelby-Recovery-Tool-1.0.0-linux-x64/` | Application bundle: launcher, Electron runtime, locales and resources |
+| `main-ui.png` | Interface screenshot |
+
 ## Setup
 
 ### Requirements
@@ -55,11 +62,19 @@ firmware, Download Agent selection, preloader handling and partition operations
 
 ### Installation
 
+The application bundle is committed in this repository:
+
 ```bash
-tar -xf Shelby-Recovery-Tool-1.0.0-linux-x64.tar.xz
 cd Shelby-Recovery-Tool-1.0.0-linux-x64
-./Shelby-Recovery-Tool
+chmod +x shelby-recovery-tool
+./shelby-recovery-tool
 ```
+
+If Electron reports a sandbox error on a distribution without unprivileged user
+namespaces, launch it with `--no-sandbox`.
+
+The same bundle is published as
+`Shelby-Recovery-Tool-1.0.0-linux-x64.tar.xz` on [Releases](../../releases).
 
 ## Usage
 

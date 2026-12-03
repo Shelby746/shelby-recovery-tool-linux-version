@@ -1,0 +1,4 @@
+owner: BeruCrypt02
+repo: shelby-recovery-tool-linux
+provider: github
+updaterCacheDirName: shelby-recovery-tool-updater
