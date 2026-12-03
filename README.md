@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Linux%20x64-FCC624?style=flat-square" alt="Linux x64" />
-  <img src="https://img.shields.io/badge/version-1.0.0%20trial-orange?style=flat-square" alt="Version 1.0.0 trial" />
+  <img src="https://img.shields.io/badge/version-1.0.0_trial-orange?style=flat-square" alt="Version 1.0.0 trial" />
   <img src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square" alt="MIT license" />
 </p>
 
