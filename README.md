@@ -1,60 +1,92 @@
-<div align="center">
+<p align="center">
+  <img src="main-ui.png" alt="Shelby Recovery Tool for Linux" width="820" />
+</p>
 
-# Shelby Recovery Tool - Linux Trial
+<h1 align="center">Shelby Recovery Tool — Linux</h1>
 
-![Shelby Recovery Tool](main-ui.png)
+<p align="center">
+  MediaTek flashing and recovery utility for Linux x64.<br />
+  Scatter and preloader handling, DA operations, partition read and write.
+</p>
 
-**Version:** 1.0.0 (Trial / Testing Build)
-**Platform:** Linux x64
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Linux%20x64-FCC624?style=flat-square" alt="Linux x64" />
+  <img src="https://img.shields.io/badge/version-1.0.0%20trial-orange?style=flat-square" alt="Version 1.0.0 trial" />
+  <img src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square" alt="MIT license" />
+</p>
 
-</div>
+<p align="center">
+  <a href="../../releases">Releases</a> &nbsp;·&nbsp;
+  <a href="#features">Features</a> &nbsp;·&nbsp;
+  <a href="#setup">Setup</a> &nbsp;·&nbsp;
+  <a href="#usage">Usage</a> &nbsp;·&nbsp;
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
 
-A MediaTek-focused flashing and recovery utility — partition read/write, firmware flashing, scatter/preloader handling, and device detection via an SP Flash Tool–style backend, with Flashtool, ADB, Fastboot, and GSI Flash modes.
+---
 
-> ⚠️ **This is a trial/testing build.** Expect bugs. Please report issues (see below) so they can be fixed quickly.
+## Overview
+
+Shelby Recovery Tool is a MediaTek-focused flashing and recovery application for
+64-bit Linux desktops. It provides an SP Flash Tool-style workflow — scatter
+firmware, Download Agent selection, preloader handling and partition operations
+— together with ADB, Fastboot, GSI and Meta modes in a single window.
+
+> This is a trial build. Expect rough edges, and report issues with the log
+> output attached.
 
 ## Features
-- MediaTek flash / read-back / erase via DA (Download Agent)
-- Scatter file + preloader support, with preloader backup detection
-- Auth file support (`SvX.auth`)
-- Partition-level read/write with size and status display
-- Auto device detection (BROM / Preloader modes)
-- Multiple backend modes: Flashtool, ADB, Fastboot, GSI Flash, Meta Mode
-- Built-in driver manager, theming ("Colors"), and live log console with auto-scroll
+
+- MediaTek flash, read-back and erase through a Download Agent.
+- Scatter file and preloader support, including preloader backup detection.
+- Auth file support (`SvX.auth`) for protected chipsets.
+- Partition-level read and write with size and status reporting.
+- Automatic device detection in BROM and Preloader modes.
+- Backend modes: Flashtool, ADB, Fastboot, GSI Flash and Meta.
+- Built-in driver manager, theme selection and a live log console.
 
 ## Setup
 
 ### Requirements
-- Any modern 64-bit Linux desktop distribution (x86-64)
-- MediaTek USB drivers (see the in-app **Drivers** menu)
-- A valid scatter file + preloader/DA matching your device's exact chipset
+
+- A modern 64-bit Linux desktop distribution (x86-64).
+- MediaTek USB drivers — see the in-app **Drivers** menu.
+- A scatter file, preloader and DA that match the target chipset exactly.
 
 ### Installation
+
 ```bash
 tar -xf Shelby-Recovery-Tool-1.0.0-linux-x64.tar.xz
 cd Shelby-Recovery-Tool-1.0.0-linux-x64
 ./Shelby-Recovery-Tool
 ```
 
-### Usage
-1. Load your scatter file and preloader under **Scatter & Preloader**.
-2. Select the DA and Auth files under **Connection**.
-3. Pick your operation (Flash, Read Back, Erase, Auth Bypass, etc.).
-4. Connect your device in BROM or Preloader mode — detection is automatic.
-5. Watch the **LOG** panel for status; `STOP` cancels an in-progress wait or operation.
+## Usage
 
-## Reporting Bugs
-This is an early test build — if you hit an error or unexpected behavior:
-- Open an [Issue](../../issues) and attach your log output (copy from the in-app **LOG** panel, or use **Save**)
-- Include your device's chipset/platform, the operation attempted, and the scatter/DA/auth files used
+1. Load the scatter file and preloader under **Scatter & Preloader**.
+2. Select the DA and auth files under **Connection**.
+3. Choose an operation: flash, read back, erase or auth bypass.
+4. Connect the device in BROM or Preloader mode; detection is automatic.
+5. Monitor the **LOG** panel. `STOP` cancels the current wait or operation.
 
-## Developers
-- **Main Developer:** BeruCrypt00
-- **Co-Developer:** Shelby 
-- **Linux Tester:** Dev_Null10 & leomarleomar
+## Troubleshooting
+
+Open an [issue](../../issues) with the log output from the in-app **LOG** panel,
+the target chipset, the operation attempted, and the scatter, DA and auth files
+in use.
+
+## Credits
+
+- Main developer: BeruCrypt00
+- Co-developer: Shelby
+- Linux testing: Dev_Null10 and leomarleomar
+
+## Warning
+
+Flashing or erasing partitions can brick a device when the scatter, preloader or
+DA files do not match the chipset and model. Keep a copy of
+`preloader_backup` and verify every file before writing.
 
 ## License
-See [LICENSE](LICENSE).
 
-## Disclaimer
-Use at your own risk. Flashing or erasing partitions can brick a device if done with scatter/preloader/DA files that don't match your exact chipset and model. Always keep a copy of `preloader_backup` and verify your files before writing.
+MIT — see [LICENSE](LICENSE).
